@@ -1,4 +1,7 @@
-find_package(Qt5 REQUIRED Qml)
+cmake_minimum_required(VERSION 3.16)
+project(SortFilterProxyModel LANGUAGES CXX)
+
+find_package(Qt6 REQUIRED Qml)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -35,7 +38,5 @@ add_library(SortFilterProxyModel
     proxyroles/filterrole.cpp
 )
 
-target_link_libraries(SortFilterProxyModel PUBLIC Qt5::Qml)
+target_link_libraries(SortFilterProxyModel PUBLIC Qt::Qml)
 target_include_directories(SortFilterProxyModel PUBLIC "${CMAKE_CURRENT_LIST_DIR}")
-target_compile_features(SortFilterProxyModel PUBLIC cxx_std_11)
-set_target_properties(SortFilterProxyModel PROPERTIES CXX_EXTENSIONS OFF)
