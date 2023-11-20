@@ -56,12 +56,11 @@ QPair<QVariant, QVariant> RoleSorter::sourceData(const QModelIndex &sourceLeft, 
 
 int RoleSorter::compare(const QModelIndex &sourceLeft, const QModelIndex& sourceRight, const QQmlSortFilterProxyModel& proxyModel) const
 {
-    QPair<QVariant, QVariant> pair = sourceData(sourceLeft, sourceRight, proxyModel);
-    QVariant leftValue = pair.first;
-    QVariant rightValue = pair.second;
-    if (leftValue < rightValue)
+    const QPair<QVariant, QVariant> pair = sourceData(sourceLeft, sourceRight, proxyModel);
+    const QPartialOrdering ordering = QVariant::compare(pair.first, pair.second);
+    if (ordering == QPartialOrdering::Less)
         return -1;
-    if (leftValue > rightValue)
+    if (ordering == QPartialOrdering::Greater)
         return 1;
     return 0;
 }
