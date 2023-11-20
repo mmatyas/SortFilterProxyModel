@@ -104,7 +104,8 @@ void ExpressionRole::updateContext(const QQmlSortFilterProxyModel& proxyModel)
         modelMap.insert(name, value);
     };
 
-    for (const QByteArray& roleName : proxyModel.roleNames().values())
+    const QHash<int, QByteArray> roleNames = proxyModel.roleNames();
+    for (const QByteArray& roleName : roleNames)
         addToContext(roleName, QVariant());
 
     addToContext("index", -1);

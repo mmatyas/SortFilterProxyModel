@@ -118,7 +118,8 @@ void ExpressionSorter::updateContext(const QQmlSortFilterProxyModel& proxyModel)
     QVariantMap modelLeftMap, modelRightMap;
     // what about roles changes ?
 
-    for (const QByteArray& roleName : proxyModel.roleNames().values()) {
+    const QHash<int, QByteArray> roleNames = proxyModel.roleNames();
+    for (const QByteArray& roleName : roleNames) {
         modelLeftMap.insert(roleName, QVariant());
         modelRightMap.insert(roleName, QVariant());
     }
