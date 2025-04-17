@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(SortFilterProxyModel LANGUAGES CXX)
 
-find_package(Qt6 REQUIRED Qml)
+find_package(Qt6 REQUIRED COMPONENTS Qml)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
